@@ -1,0 +1,27 @@
+[
+  {
+    "typ": "Privatkunde",
+    "kundennummer": 1001,
+    "name": "Anna Müller",
+    "email": "anna@example.com",
+    "geburtsjahr": 1995,
+    "stammkunde": true
+  },
+  {
+    "typ": "Geschaeftskunde",
+    "kundennummer": 1002,
+    "name": "Ben Schmidt",
+    "email": "ben@schmidt-it.de",
+    "firmenname": "Schmidt IT GmbH",
+    "ust_id": "DE123456789",
+    "zahlungsziel_tage": 30
+  },
+  {
+    "typ": "Privatkunde",
+    "kundennummer": 1003,
+    "name": "Clara",
+    "email": "clara@example.com",
+    "geburtsjahr": 1992,
+    "stammkunde": false
+  }
+]
