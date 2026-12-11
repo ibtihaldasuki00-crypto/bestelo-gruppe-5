@@ -1,148 +1,232 @@
-# Bestelo – Gruppe 5
+# Bestelo – Shop-System
 
-> Allgemeines Shopsystem in Python · Programmieren 2 (BW220) · Hochschule für Wirtschaft und Gesellschaft Ludwigshafen
+**Hochschule Ludwigshafen · Programmieren 2 · WS 2026/27**  
+**Projektgruppe 5**
 
-**Projektidee:** Bestelo bildet die grundlegenden Abläufe eines Shopsystems mit Kunden, Produkten, Bestellpositionen und Bestellungen in Python ab.
+## 1. Projektbeschreibung
 
-## Team
+Bestelo ist ein Python-basiertes Shopsystem, das in zwei Phasen entwickelt wurde.
 
-Bitte vor der Abgabe die tatsächlichen Namen und GitHub-Benutzernamen ergänzen und die Teamleitung markieren. Die Rollen und Klassenzuordnungen entsprechen der Aufgabenbeschreibung.
+In Phase 1 entstand das grundlegende Shopsystem mit Kunden, Produkten und Bestellungen.
 
-| Name | GitHub-Name | Rolle | Eigene Klassen / Dateien |
-|---|---|---|---|
-| Ibtihal | ibtihaldasuki00-crypto | 1 und 5 | `Kunde`, `Privatkunde`, Demo, README, UML, Integrationstests, QA |
-| Fadi | Fadisxd | 2 und 3 | `Geschaeftskunde`, `Verein`, `Produkt`, `daten/produkte.csv` |
-| Denis | Denisnejaglov-del | 4 | `Bestellposition`, `Bestellung` |
+In Phase 2 habe ich das bestehende System eigenständig erweitert. Dazu gehören neue Rabattregeln, Zahlungsmethoden, ein Warenkorb, eine JSON-Datenhaltung und eine REST-API mit FastAPI.
 
-* Teamleitung : Fadisxd *
+## 2. Aufgabenverteilung
 
-## So starten Sie
+### Phase 1
 
-Voraussetzung: Python 3.10 oder neuer. Im obersten Projektordner ausführen:
+Die ursprüngliche Aufgabenverteilung in Phase 1:
+
+| Person | Aufgabenbereich |
+|---|---|
+| Ibtihal | Rolle 1 und 5: Kunde, Privatkunde, Konsolen-Demo, UML, README und Integration |
+| Fadi | Rolle 2 und 3: Geschäftskunde, Verein, Produkt und CSV-Import |
+| Denis | Rolle 4: Bestellposition und Bestellung |
+
+### Phase 2
+
+**Bearbeitung und Umsetzung: Ibtihal**
+
+Die Erweiterung und Integration der Phase-2-Funktionen sowie die dazugehörige Dokumentation und Tests habe ich eigenständig durchgeführt.
+
+## 3. Projektstruktur
+
+```text
+bestelo-gruppe-5/
+│
+├── bestelo/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── kunden.py
+│   ├── produkte.py
+│   ├── bestellungen.py
+│   ├── rabatte.py
+│   ├── zahlung.py
+│   ├── fehler.py
+│   ├── warenkorb.py
+│   ├── repository.py
+│   ├── api.py
+│   ├── gutscheine.py
+│   └── daten/
+│       ├── produkte.csv
+│       └── kunden.json
+│
+├── tests/
+│   ├── test_setup.py
+│   ├── test_kunden.py
+│   ├── test_produkte.py
+│   ├── test_bestellungen.py
+│   ├── test_rabatte.py
+│   ├── test_zahlung.py
+│   ├── test_warenkorb.py
+│   ├── test_repository.py
+│   ├── test_api.py
+│   ├── test_gutscheine.py
+│   └── test_integration.py
+│
+├── requirements.txt
+├── pytest.ini
+├── .gitignore
+└── README.md
+```
+
+## 4. Technologien
+
+- Python 3.10+
+- pytest
+- FastAPI
+- Uvicorn
+- HTTPX
+- JSON
+- CSV
+- Git und GitHub
+
+## 5. Installation und Start
+
+Alle Befehle werden im Hauptverzeichnis des Projekts ausgeführt.
+
+### Abhängigkeiten installieren
 
 ```bash
-python -m pip install pytest
-python -m pytest
+python -m pip install -r requirements.txt
+```
+
+### Konsolen-Demo starten
+
+```bash
 python -m bestelo
 ```
 
-Das Projekt verwendet außer pytest nur die Python-Standardbibliothek. Die Produktdatei wird relativ zum Python-Modul geladen, unabhängig vom aktuellen Arbeitsverzeichnis.
+### Tests ausführen
 
-## UML-Klassendiagramm
+```bash
+python -m pytest
+```
+
+### API starten
+
+```bash
+uvicorn bestelo.api:app --reload
+```
+
+Die automatische API-Dokumentation ist anschließend unter folgender Adresse erreichbar:
+
+`http://127.0.0.1:8000/docs`
+
+## 6. Funktionen
+
+### Phase 1 – Grundfunktionen
+
+- Verwaltung verschiedener Kundentypen
+- Verwaltung von Produkten
+- CSV-Import von Produktdaten
+- Erstellung und Verwaltung von Bestellungen
+- Berechnung von Netto-, Mehrwertsteuer- und Bruttobeträgen
+- Konsolen-Demo
+
+### Phase 2 – Erweiterungen
+
+- Austauschbare Rabattregeln
+- Mengenrabatt und Auswahl des besten Rabatts
+- Zahlungsmethoden für Rechnung und Kreditkarte
+- Eigene Fehlerklassen mit einer gemeinsamen Basisklasse
+- Warenkorb mit Mengenverwaltung
+- Speicherung und Laden von Kunden- und Produktdaten
+- Repository zur Datenverwaltung
+- REST-API mit FastAPI
+
+### Zusätzliche Erweiterung – Gutscheine
+
+Als zusätzliche Funktion habe ich eine Gutscheinfunktion umgesetzt. Sie erweitert das Shopsystem um die Möglichkeit, Gutscheincodes zu verwalten und einzulösen.
+
+## 7. Geschäftsregeln
+
+- Jede Bestellung verwendet eine Rabattregel.
+- Der Mengenrabatt beträgt standardmäßig 4 % ab zehn Artikeln.
+- Bei mehreren anwendbaren Rabattregeln wird der höchste Rabatt verwendet. Rabatte werden nicht addiert.
+- Die Mehrwertsteuer wird entsprechend dem rabattierten Betrag berechnet.
+- Eine Bestellung kann nur in den dafür vorgesehenen Statusübergängen geändert und bezahlt werden.
+- Bei Rechnungszahlungen gilt ein Höchstbetrag von 5.000,00 €.
+- Bei Kreditkartenzahlungen fällt eine Gebühr von 1,5 % an.
+- Im Zahlungsbeleg werden nur die letzten vier Ziffern der Kreditkartennummer angezeigt.
+- Wird dasselbe Produkt mehrfach in den Warenkorb gelegt, wird die Menge addiert.
+- Nach einer Bestellung wird der Warenkorb geleert.
+- Ein leerer Warenkorb kann nicht bestellt werden.
+
+## 8. REST-API
+
+Die API stellt sechs Endpunkte bereit:
+
+| Methode | Endpunkt | Beschreibung |
+|---|---|---|
+| GET | `/produkte` | Alle Produkte abrufen |
+| GET | `/kunden` | Alle Kunden abrufen |
+| GET | `/kunden/{kundennummer}` | Einen Kunden abrufen |
+| POST | `/kunden` | Einen Kunden anlegen |
+| POST | `/bestellungen` | Eine Bestellung erstellen |
+| GET | `/bestellungen/{bestellnummer}` | Eine Bestellung abrufen |
+
+Die API basiert auf FastAPI. Die automatische Dokumentation ist über `/docs` erreichbar.
+
+## 9. UML-Klassendiagramm
 
 ```mermaid
 classDiagram
-    class Kunde {
-        +kundennummer: int
-        +name: str
-        +email: str
-        +ist_gueltige_email(email) bool
-        +begruessung() str
-        +rabattsatz() float
-        +__str__() str
-        +__repr__() str
-        +__eq__(other) bool
-    }
-    class Privatkunde {
-        +geburtsjahr: int
-        +stammkunde: bool
-        +alter(stichjahr) int
-        +rabattsatz() float
-    }
-    class Geschaeftskunde {
-        +firmenname: str
-        +ust_id: str
-        +zahlungsziel_tage: int
-        +begruessung() str
-        +rabattsatz() float
-        +__str__() str
-    }
-    class Verein {
-        +registernummer: str
-        +gemeinnuetzig: bool
-        +begruessung() str
-        +rabattsatz() float
-    }
-    class Produkt {
-        +KATEGORIEN: tuple
-        +ERMAESSIGTE_KATEGORIEN: tuple
-        +MWST_ERMAESSIGT: float
-        +MWST_REGULAER: float
-        +artikelnummer: str
-        +bezeichnung: str
-        +nettopreis: float
-        +kategorie: str
-        +mwst_satz: float
-        +bruttopreis: float
-        +aus_csv_zeile(zeile) Produkt
-        +aus_csv_datei(pfad) list~Produkt~
-        +__str__() str
-        +__repr__() str
-        +__eq__(other) bool
-        +__lt__(other) bool
-    }
-    class Bestellposition {
-        +produkt: Produkt
-        +menge: int
-        +netto: float
-        +mwst: float
-        +brutto: float
-        +__str__() str
-    }
-    class Bestellung {
-        +_naechste_nummer: int
-        +bestellnummer: str
-        +kunde: Kunde
-        +status: str
-        +positionen: list
-        +netto_summe: float
-        +rabatt_betrag: float
-        +netto_nach_rabatt: float
-        +mwst_betrag: float
-        +brutto_summe: float
-        +hinzufuegen(produkt, menge) None
-        +abschliessen() None
-        +__len__() int
-        +__str__() str
-    }
     Kunde <|-- Privatkunde
     Kunde <|-- Geschaeftskunde
-    Kunde <|-- Verein
-    Bestellung "1" --> "1" Kunde : kunde
-    Bestellung "1" *-- "0..*" Bestellposition : positionen
-    Bestellposition "0..*" --> "1" Produkt : produkt
+    Geschaeftskunde <|-- Verein
+
+    Bestellung "1" *-- "0..*" Bestellposition
+    Bestellposition --> Produkt
+
+    Bestellung --> Rabattregel
+    Rabattregel <|-- Kundenrabatt
+    Rabattregel <|-- Mengenrabatt
+    Rabattregel <|-- BesterRabatt
+
+    Bestellung --> Zahlungsmittel
+    Zahlungsmittel <|-- Rechnung
+    Zahlungsmittel <|-- Kreditkarte
+
+    Warenkorb --> Produkt
+    Repository --> Kunde
+    Repository --> Produkt
+    Repository --> Bestellung
+
+    API --> Repository
 ```
 
-## Geschäftsregeln
+## 10. Tests und Qualitätssicherung
 
-- Privatkunde: 0 % Rabatt, als Stammkunde 2 %.
-- Geschäftskunde: 3 % Rabatt.
-- Gemeinnütziger Verein: 5 % Rabatt, sonst 2 %.
-- Lebensmittel und Bücher: 7 % MwSt.; alle anderen Kategorien: 19 %.
-- Der Rabatt reduziert den Nettobetrag und anteilig die Mehrwertsteuer.
-- Geldbeträge werden mit `round(betrag, 2)` auf Cent gerundet.
-- Bestellungen sind zunächst offen. Leere Bestellungen können nicht abgeschlossen werden; abgeschlossene Bestellungen können nicht mehr geändert werden.
+Für die Überprüfung der Funktionen verwende ich pytest.
 
-## Qualitätssicherung
+Die Tests decken folgende Bereiche ab:
 
-Zur Qualitätssicherung wurden folgende Prüfungen durchgeführt:
+- Kunden und Kundentypen
+- Produkte
+- Bestellungen
+- Rabattberechnungen
+- Zahlungsmethoden
+- Warenkorb
+- Repository und Datenspeicherung
+- API-Endpunkte
+- Gutscheine
+- Integration der einzelnen Komponenten
 
-- Automatisierte Tests mit `pytest` ausgeführt.
-- Alle 34 Tests erfolgreich bestanden.
-- Integrationstest für das Einlesen der Produktdaten aus der CSV-Datei durchgeführt.
-- Berechnung der Beispielbestellungen überprüft.
-- Konsolen-Demo mit `python -m bestelo` erfolgreich ausgeführt.
-- Projektstruktur und benötigte Dateien kontrolliert.
+Die Tests lassen sich mit folgendem Befehl ausführen:
 
-**Testergebnis:** 34 Tests bestanden. Die Konsolen-Demo wurde erfolgreich ausgeführt.
+```bash
+python -m pytest
+```
 
-## Ideen für Phase 2
+## 11. KI-Einsatz
 
-- Produkte und Bestellungen dauerhaft in einer Datenbank speichern.
-- Eine Web-API und eine grafische Benutzeroberfläche ergänzen.
-- Auswertungen zu Umsatz, Produktkategorien und Kundenbestellungen bereitstellen.
-- Geldbeträge für kaufmännisch exakte Berechnungen mit `Decimal` modellieren.
+Ich habe KI genutzt, um einzelne Fragen zu klären und Vorschläge für die Erweiterung des Projekts zu prüfen.
 
-## Hinweis zur Abgabe
+Die Vorschläge habe ich mit der Aufgabenstellung und meinem Code verglichen. Übernommen habe ich nur Inhalte, die fachlich gepasst haben und nachvollziehbar waren.
 
-Vor dem Push müssen die Teamdaten ergänzt, alle Tests ausgeführt und der Git-Verlauf der tatsächlichen Teammitglieder geprüft werden. Der Tag `phase-1` darf erst auf dem gemeinsam geprüften Abgabestand gesetzt werden.
+Die Entscheidungen und die Verantwortung für das Projekt liegen bei mir.
+
+## 12. Fazit
+
+In Phase 2 habe ich das bestehende Bestelo-System eigenständig erweitert und die neuen Funktionen integriert. Das Ergebnis verbindet die ursprünglichen Shop-Funktionen mit zusätzlichen Rabatt- und Zahlungsmöglichkeiten, einem Warenkorb, einer Datenhaltung und einer REST-API.
